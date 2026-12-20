@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.mp3.tmp
+Thumbs.db
+desktop.ini
+.DS_Store
+_shot*.py
+_seed.html
+_mtest.html
+_t2.html

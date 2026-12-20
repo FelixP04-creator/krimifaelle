@@ -1,0 +1,379 @@
+/* ============================================================
+   Krimifälle — gemeinsames Stylesheet
+   Akte (Papier-Look) + Code-Seiten (Geräte-Look)
+   ============================================================ */
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  font-size:17px; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.mono,code{font-family:"Consolas","SF Mono",ui-monospace,monospace}
+
+/* ---------- AKTE ---------- */
+body.akte{
+  --paper:#f5eddc; --paper2:#efe4cc; --ink:#241f19; --muted:#6d6154;
+  --line:#c9b89a; --accent:#8e2118; --gold:#8a6b31; --soft:#e4d7bc;
+  background:#161412;
+  background-image:radial-gradient(1200px 600px at 50% -10%, #26221d 0%, #161412 70%);
+  color:var(--ink);
+}
+.sheet{
+  max-width:1020px; margin:30px auto 90px; padding:46px 56px 60px;
+  background:var(--paper);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(120,100,70,.035) 0 1px, transparent 1px 4px),
+    radial-gradient(900px 500px at 15% 0%, #faf4e6 0%, var(--paper) 60%);
+  border:1px solid #d9c9a9;
+  box-shadow:0 30px 70px rgba(0,0,0,.55), 0 1px 0 #fff8e8 inset;
+  position:relative;
+}
+.sheet::before{
+  content:""; position:absolute; left:0; top:0; bottom:0; width:6px;
+  background:linear-gradient(180deg,var(--accent),#b23a2a 40%,var(--accent));
+  opacity:.85;
+}
+.kicker{
+  font-family:"Consolas",ui-monospace,monospace; font-size:11.5px; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--muted);
+  display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:space-between;
+  border-bottom:1px solid var(--line); padding-bottom:12px;
+}
+h1{
+  font-size:clamp(34px,5vw,54px); line-height:1.02; margin:26px 0 6px;
+  letter-spacing:-.015em; font-weight:700;
+}
+h1 span{display:block; font-size:.42em; letter-spacing:.06em; font-weight:400;
+  font-style:italic; color:var(--muted); margin-top:14px; line-height:1.4}
+.stamp{
+  position:absolute; right:44px; top:78px; transform:rotate(-9deg);
+  border:3px double var(--accent); color:var(--accent); padding:6px 16px;
+  font-family:"Consolas",monospace; font-size:15px; letter-spacing:.34em;
+  opacity:.5; pointer-events:none; text-transform:uppercase;
+}
+nav{
+  position:sticky; top:0; z-index:20; margin:26px -56px 34px; padding:10px 56px;
+  background:linear-gradient(180deg,rgba(245,237,220,.98),rgba(245,237,220,.92));
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center;
+  font-family:"Consolas",monospace; font-size:12px; letter-spacing:.06em;
+}
+nav a{color:var(--muted); text-decoration:none; border-bottom:1px solid transparent}
+nav a:hover{color:var(--accent); border-color:var(--accent)}
+nav .spring{flex:1}
+nav .codecount{
+  border:1px solid var(--line); padding:1px 8px; color:var(--accent);
+  background:rgba(255,255,255,.35); white-space:nowrap;
+}
+h2{
+  font-size:24px; margin:52px 0 6px; letter-spacing:-.01em;
+  display:flex; align-items:baseline; gap:14px;
+}
+h2 .num{
+  font-family:"Consolas",monospace; font-size:12px; color:var(--accent);
+  letter-spacing:.18em; border:1px solid var(--accent); padding:2px 8px; flex:0 0 auto;
+  position:relative; top:-3px;
+}
+h2 + .lede{color:var(--muted); font-style:italic; margin:0 0 18px; max-width:66ch}
+h3{font-size:17px; margin:26px 0 8px; letter-spacing:.01em}
+p{margin:0 0 14px; max-width:72ch}
+a{color:var(--accent)}
+.box{
+  background:var(--paper2); border:1px solid var(--line); border-left:4px solid var(--accent);
+  padding:20px 24px; margin:22px 0;
+}
+.box h3{margin-top:0}
+.box ol{margin:8px 0 0 20px; padding:0}
+.box li{margin-bottom:8px}
+.warn{font-family:"Consolas",monospace; font-size:12px; letter-spacing:.06em; color:var(--muted); margin-top:14px}
+
+.cards{display:grid; gap:18px; margin-top:8px}
+.card{
+  border:1px solid var(--line); background:rgba(255,250,238,.55);
+  padding:20px 24px; position:relative;
+}
+.card header{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:4px}
+.card h3{margin:0; font-size:19px}
+.card .role{font-family:"Consolas",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:#fff; background:var(--muted); padding:2px 8px}
+.card .age{font-family:"Consolas",monospace; font-size:12px; color:var(--muted)}
+.lbl{font-family:"Consolas",monospace; font-size:11px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--accent); display:block; margin:16px 0 4px}
+blockquote{
+  margin:6px 0 0; padding:12px 18px; border-left:3px solid var(--gold);
+  background:rgba(138,107,49,.07); font-style:italic;
+}
+blockquote .who{font-style:normal; font-family:"Consolas",monospace; font-size:11px;
+  letter-spacing:.1em; color:var(--muted); display:block; margin-top:10px}
+
+ul.find{list-style:none; padding:0; margin:10px 0 0}
+ul.find li{
+  display:grid; grid-template-columns:58px 1fr; gap:14px;
+  padding:11px 0; border-bottom:1px dotted var(--line);
+}
+ul.find li:last-child{border-bottom:0}
+ul.find .id{font-family:"Consolas",monospace; font-size:12px; color:var(--accent); padding-top:2px}
+.q{font-family:"Consolas",monospace; font-size:12px; color:var(--muted)}
+
+figure{margin:22px 0; border:1px solid var(--line); background:rgba(255,250,238,.5); padding:14px}
+figure svg{width:100%; height:auto; display:block}
+figcaption{font-family:"Consolas",monospace; font-size:11.5px; color:var(--muted);
+  margin-top:10px; letter-spacing:.04em}
+
+.tw{overflow-x:auto; margin-top:12px}
+table{border-collapse:collapse; width:100%; font-size:15px; min-width:560px}
+th,td{text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-family:"Consolas",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--muted); border-bottom:1.5px solid var(--line)}
+td.t{font-family:"Consolas",monospace; font-size:13px; white-space:nowrap; color:var(--accent); width:96px}
+tr.claim td{font-style:italic; color:var(--muted)}
+tr.claim td.t::after{content:" ?"; color:var(--accent)}
+
+details{border:1px solid var(--line); background:rgba(255,250,238,.5); padding:12px 18px; margin-bottom:10px}
+details summary{cursor:pointer; font-family:"Consolas",monospace; font-size:12.5px;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+details[open] summary{margin-bottom:10px}
+details p{margin:0}
+
+/* ---------- QR-Block in der Akte ---------- */
+.qrblock{
+  display:grid; grid-template-columns:140px 1fr; gap:16px; align-items:center;
+  border:1px solid var(--line); background:rgba(255,255,255,.5);
+  padding:12px 14px; margin:16px 0; max-width:66ch; text-decoration:none;
+  color:inherit; transition:border-color .15s, background .15s;
+}
+a.qrblock:hover{border-color:var(--accent); background:rgba(255,255,255,.8)}
+.qrart{width:140px; height:140px; background:#fff; border:1px solid #ddd0b4;
+  display:grid; place-items:center; position:relative; overflow:hidden}
+.qrart img{position:absolute; inset:0; width:140px; height:140px; display:block;
+  z-index:2; background:#fff}
+.qrfail{position:absolute; inset:0; display:grid; place-content:center; justify-items:center;
+  text-align:center; padding:8px; gap:4px; background:
+  repeating-linear-gradient(45deg,rgba(142,33,24,.05) 0 6px,transparent 6px 12px)}
+.qrfail b{font-family:"Consolas",monospace; font-size:30px; line-height:1;
+  color:var(--accent); display:block; letter-spacing:.04em}
+.qrfail span{font-family:"Consolas",monospace; font-size:9.5px; letter-spacing:.06em;
+  color:#5c5145; line-height:1.35; display:block; max-width:92px}
+.qrtext b{display:block; font-size:16px; margin-bottom:2px}
+.qrtext span{display:block; font-family:"Consolas",monospace; font-size:11px; color:var(--muted);
+  letter-spacing:.03em; line-height:1.5}
+.qrtext .qrtag{
+  display:inline-block; font-family:"Consolas",monospace; font-size:9.5px; letter-spacing:.14em;
+  text-transform:uppercase; background:var(--accent); color:#f7efdd; padding:1px 6px; margin-bottom:6px;
+}
+.qrblock.done{border-color:#4c7a44; background:rgba(76,122,68,.08)}
+.qrblock.done .qrtag{background:#4c7a44}
+.qrblock.done .qrtag::after{content:" · gescannt ✓"}
+.qrblock:hover .qrart{border-color:var(--accent)}
+
+/* ---------- Urteil ---------- */
+.picks{display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 6px}
+.picks button{
+  font:inherit; font-size:15px; cursor:pointer; padding:9px 16px;
+  background:var(--paper2); border:1px solid var(--line); color:var(--ink); transition:.15s;
+}
+.picks button:hover{border-color:var(--accent); color:var(--accent)}
+.picks button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+#verdict{min-height:52px; margin-top:14px}
+
+/* ---------- Lösung ---------- */
+#loesung{display:none}
+#loesung.on{display:block}
+.reveal{
+  font:inherit; font-size:16px; cursor:pointer; padding:14px 26px; margin-top:10px;
+  background:var(--accent); color:#f7efdd; border:0; letter-spacing:.04em;
+}
+.reveal:hover{filter:brightness(1.12)}
+.solution{border:2px solid var(--accent); padding:26px 30px; margin-top:22px;
+  background:rgba(142,33,24,.045)}
+.solution h3{margin-top:22px; color:var(--accent)}
+.solution h3:first-child{margin-top:0}
+.steps{counter-reset:s; list-style:none; padding:0; margin:12px 0 0}
+.steps li{counter-increment:s; position:relative; padding-left:44px; margin-bottom:16px}
+.steps li::before{
+  content:counter(s); position:absolute; left:0; top:1px;
+  font-family:"Consolas",monospace; font-size:13px; color:#f7efdd; background:var(--accent);
+  width:26px; height:26px; display:grid; place-items:center; border-radius:50%;
+}
+.killer{font-size:clamp(22px,3.4vw,30px); margin:6px 0 4px; letter-spacing:-.01em}
+.killer b{color:var(--accent)}
+.fine{font-family:"Consolas",monospace; font-size:11.5px; letter-spacing:.05em;
+  color:var(--muted); border-top:1px solid var(--line); margin-top:46px; padding-top:16px}
+
+@media (max-width:720px){
+  .sheet{padding:30px 24px 40px; margin:0 0 40px; border-left:0; border-right:0}
+  nav{margin:22px -24px 26px; padding:8px 24px}
+  .stamp{right:20px; top:64px; font-size:11px; padding:4px 10px}
+  ul.find li{grid-template-columns:1fr; gap:2px}
+  .qrblock{grid-template-columns:104px 1fr}
+  .qrart,.qrart img{width:104px; height:104px}
+}
+@media print{
+  body.akte{background:#fff}
+  .sheet{box-shadow:none; margin:0; border:0}
+  nav,.picks,.reveal{display:none}
+  #loesung{display:none !important}
+}
+
+/* ============================================================
+   CODE-SEITEN (Handy)
+   ============================================================ */
+body.clue{
+  margin:0; min-height:100vh; padding:16px 14px 40px;
+  background:#100f0d; color:#efe7d6;
+  font-family:Georgia,serif;
+  display:flex; flex-direction:column; align-items:center;
+}
+.cphone{width:100%; max-width:520px}
+.chead{padding:6px 2px 18px}
+.chead .cno{
+  font-family:"Consolas",monospace; font-size:11px; letter-spacing:.24em;
+  color:#b9a887; text-transform:uppercase;
+}
+.chead h1{font-size:27px; line-height:1.15; margin:8px 0 6px; font-weight:700}
+.chead .cmeta{font-family:"Consolas",monospace; font-size:11.5px; color:#8e8272; letter-spacing:.05em}
+.cdev{border-radius:14px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.ctrans{margin-top:20px; border:1px solid #3a3630; background:#191713; padding:12px 16px}
+.ctrans summary{cursor:pointer; font-family:"Consolas",monospace; font-size:11.5px;
+  letter-spacing:.12em; text-transform:uppercase; color:#c08b5a}
+.ctrans[open] summary{margin-bottom:10px}
+.ctrans p{margin:0 0 10px; font-size:15.5px; line-height:1.65; color:#ddd2bd}
+.ctrans p:last-child{margin:0}
+.cfoot{margin-top:26px; border-top:1px solid #332f29; padding-top:14px;
+  font-family:"Consolas",monospace; font-size:11px; color:#7d7263; line-height:1.8}
+.cfoot a{color:#c9a26a; text-decoration:none; border-bottom:1px solid #574a37}
+.cfoot a:hover{color:#e8c48c}
+
+/* --- Anrufbeantworter --- */
+.dev-anruf{background:linear-gradient(180deg,#2a2b22,#14150f); border:1px solid #3b3d2e; padding:22px 20px 20px}
+.ab-top{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+  font-family:"Consolas",monospace; font-size:9px; letter-spacing:.12em;
+  color:#7f8a5c; text-transform:uppercase; margin-bottom:14px}
+.ab-lcd{
+  background:#0c120a; border:1px solid #2e3a22; border-radius:4px; padding:12px 14px;
+  font-family:"Consolas",monospace; color:#9fe07a; letter-spacing:.08em;
+  box-shadow:0 0 22px rgba(120,200,90,.10) inset;
+}
+.ab-lcd .ab-msg{font-size:13px; min-height:2.6em; line-height:1.4}
+.ab-lcd .ab-num{font-size:33px; letter-spacing:.12em; margin-top:6px; text-shadow:0 0 12px rgba(140,220,110,.45)}
+.ab-tape{display:flex; justify-content:center; gap:26px; margin:18px 0 10px; position:relative}
+.ab-tape::before{content:""; position:absolute; left:50%; transform:translateX(-50%);
+  top:26px; width:76px; height:6px; background:#2b3020; border-top:1px solid #454a33}
+.reel{width:58px; height:58px; border-radius:50%; border:2px solid #4b4f38;
+  background:radial-gradient(circle,#22261a 0 28%,#31361f 29% 60%,#22261a 61%);
+  position:relative}
+.reel::after{content:""; position:absolute; inset:24px; border-radius:50%; background:#0e1109}
+.reel.spin{animation:spin 3.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ab-ctrl{display:flex; align-items:center; gap:14px; margin-top:14px}
+.playbtn{
+  width:62px; height:62px; border-radius:50%; border:0; cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,#d9d3bd,#a9a28a);
+  color:#1a1a14; font-size:22px; display:grid; place-items:center;
+  box-shadow:0 6px 0 #5a5644, 0 10px 18px rgba(0,0,0,.5);
+}
+.playbtn:active{transform:translateY(3px); box-shadow:0 3px 0 #5a5644}
+.playbtn[disabled]{opacity:.4; cursor:default}
+.ab-bar{flex:1; height:7px; background:#22261a; border:1px solid #3b412c; border-radius:4px; overflow:hidden}
+.ab-bar i{display:block; height:100%; width:0; background:linear-gradient(90deg,#7fae5c,#b9e08a)}
+.ab-time{font-family:"Consolas",monospace; font-size:11px; color:#8f9d6e; white-space:nowrap}
+
+/* --- Sprachnotiz / Memo --- */
+.dev-memo{background:#0b0c10; border:1px solid #23252e; padding:20px}
+.memo-top{font-family:"Consolas",monospace; font-size:10.5px; letter-spacing:.16em;
+  color:#6f7688; text-transform:uppercase; display:flex; justify-content:space-between; margin-bottom:16px}
+.wave{display:flex; align-items:flex-end; gap:3px; height:84px; margin:10px 0 16px}
+.wave i{flex:1; background:linear-gradient(180deg,#5f7ff0,#2f3f8a); border-radius:1px; opacity:.75;
+  transform-origin:bottom; animation:wv 1.4s ease-in-out infinite alternate}
+@keyframes wv{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+.memo-play{display:flex; align-items:center; gap:14px}
+.memo-play .playbtn{width:54px;height:54px;font-size:18px;
+  background:radial-gradient(circle at 35% 30%,#7d93ff,#3d51b8); color:#fff;
+  box-shadow:0 5px 0 #23306e, 0 8px 16px rgba(0,0,0,.5)}
+.memo-bar{flex:1;height:5px;background:#1a1d29;border-radius:3px;overflow:hidden}
+.memo-bar i{display:block;height:100%;width:0;background:#6f88ff}
+.memo-time{font-family:"Consolas",monospace;font-size:12px;color:#8b93aa}
+
+/* --- Funk --- */
+.dev-funk{background:#08120b; border:1px solid #16301c; padding:20px}
+.funk-top{display:flex;justify-content:space-between;font-family:"Consolas",monospace;
+  font-size:10px;letter-spacing:.18em;color:#4f8a63;text-transform:uppercase;margin-bottom:14px}
+.funk-log{font-family:"Consolas",monospace; font-size:13.5px; line-height:1.75; color:#7ee08f;
+  background:#050d07; border:1px solid #143019; padding:14px; min-height:150px;
+  text-shadow:0 0 8px rgba(110,230,140,.35)}
+.funk-log .t{color:#3f7a52}
+.funk-log .who{color:#d3f5b6}
+.funk-ctrl{display:flex;align-items:center;gap:12px;margin-top:14px}
+.funk-ctrl .playbtn{width:50px;height:50px;font-size:17px;
+  background:radial-gradient(circle at 35% 30%,#7de08f,#2c7a42);color:#04140a;
+  box-shadow:0 5px 0 #14331f, 0 8px 16px rgba(0,0,0,.55)}
+.funk-bar{flex:1;height:5px;background:#0f2415;border-radius:3px;overflow:hidden}
+.funk-bar i{display:block;height:100%;width:0;background:#4fc46c}
+
+/* --- Brief / Papier --- */
+.dev-brief{background:#f3e9d2; color:#2a241c; padding:30px 30px 34px;
+  border:1px solid #cbb894; font-family:Georgia,serif;
+  background-image:repeating-linear-gradient(0deg,rgba(120,100,70,.04) 0 1px,transparent 1px 5px)}
+.dev-brief .bhead{border-bottom:1.5px solid #8a7a5e; padding-bottom:8px; margin-bottom:18px;
+  font-family:"Consolas",monospace; font-size:10.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:#6b5c45; display:flex; justify-content:space-between; gap:10px}
+.dev-brief h2{font-family:Georgia,serif; font-size:20px; margin:0 0 14px; letter-spacing:0}
+.dev-brief p{font-size:15.5px; line-height:1.7; margin:0 0 12px; max-width:none}
+.dev-brief .sig{margin-top:22px; font-style:italic}
+.dev-brief .stamp2{
+  display:inline-block; margin-top:18px; border:2px solid #9a2b20; color:#9a2b20;
+  font-family:"Consolas",monospace; font-size:11px; letter-spacing:.2em;
+  padding:3px 10px; transform:rotate(-3deg); opacity:.75
+}
+
+/* --- Zeitung --- */
+.dev-zeitung{background:#e9e0cb; color:#1e1a15; padding:22px 22px 26px;
+  border:1px solid #c3b393; font-family:Georgia,serif}
+.dev-zeitung .zh{text-align:center; border-bottom:3px double #3a3228; padding-bottom:6px;
+  font-family:"Consolas",monospace; font-size:10px; letter-spacing:.28em; text-transform:uppercase}
+.dev-zeitung h2{font-family:Georgia,serif; font-size:26px; line-height:1.1; text-align:center;
+  margin:14px 0 6px; letter-spacing:-.01em}
+.dev-zeitung .zsub{text-align:center; font-style:italic; color:#5a4f40; font-size:14px; margin-bottom:14px}
+.dev-zeitung .ztext{column-count:2; column-gap:18px; font-size:13.5px; line-height:1.6}
+.dev-zeitung .ztext p{margin:0 0 8px}
+@media(max-width:430px){.dev-zeitung .ztext{column-count:1}}
+
+/* --- Dokument / Scan --- */
+.dev-dok{background:#f6f2e8; color:#20201c; padding:24px;
+  background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0 1px,transparent 1px 3px)}
+.dev-dok .dhead{display:flex; justify-content:space-between; gap:12px; padding-bottom:10px;
+  border-bottom:1px solid #8d8d80; font-family:"Consolas",monospace; font-size:10px;
+  letter-spacing:.14em; text-transform:uppercase; color:#5b5b52}
+.dev-dok h2{font-family:"Consolas",monospace; font-size:16px; letter-spacing:.05em; margin:16px 0 12px}
+.dev-dok table{width:100%; border-collapse:collapse; font-family:"Consolas",monospace; font-size:12px}
+.dev-dok th,.dev-dok td{border-bottom:1px solid #cfcabb; padding:6px 4px; text-align:left}
+.dev-dok .dnote{font-family:Georgia,serif; font-size:14px; margin-top:16px; color:#3b3b34}
+.dev-dok .dokstamp{display:inline-block; border:2px solid #8a3a2c; color:#8a3a2c;
+  font-family:"Consolas",monospace; font-size:11px; letter-spacing:.2em; padding:3px 9px;
+  transform:rotate(-4deg); opacity:.7; margin-top:14px}
+
+/* --- Chat --- */
+.dev-chat{background:#0e141b; padding:18px 14px 22px}
+.chat-top{display:flex; align-items:center; gap:10px; padding-bottom:12px;
+  border-bottom:1px solid #22303c; margin-bottom:14px}
+.chat-av{width:34px;height:34px;border-radius:50%;background:#2b3a4a;display:grid;place-items:center;
+  font-family:"Consolas",monospace;font-size:12px;color:#9fc3e0}
+.chat-name{font-family:"Consolas",monospace;font-size:12px;color:#9fc3e0;letter-spacing:.06em}
+.chat-name small{display:block;color:#5f7386;font-size:10px;letter-spacing:.1em}
+.msg{max-width:82%; margin:8px 0; padding:9px 13px; border-radius:14px; font-size:14.5px; line-height:1.5}
+.msg.in{background:#1b2733; color:#dfe9f2; border-bottom-left-radius:4px}
+.msg.out{background:#2b4c3a; color:#e6f4ea; margin-left:auto; border-bottom-right-radius:4px}
+.msg .mt{display:block; font-family:"Consolas",monospace; font-size:9.5px; color:#7e93a6; margin-top:4px; text-align:right}
+
+/* --- Foto / Asservat --- */
+.dev-foto{background:#151412; border:1px solid #33302a; padding:16px}
+.dev-foto .fimg{background:#242220; border:1px solid #3a362e; padding:10px}
+.dev-foto .flabel{font-family:"Consolas",monospace; font-size:10px; letter-spacing:.16em;
+  color:#8b7f6b; text-transform:uppercase; display:flex; justify-content:space-between;
+  margin-top:10px; padding-top:8px; border-top:1px dashed #3a362e}
+
+/* --- Allgemein: Player-Zustand --- */
+.isplaying .reel{animation-duration:1.1s}
