@@ -9,6 +9,9 @@ Alles läuft lokal. Kein Internet, keine CDN-Abhängigkeit, keine Schriftarten v
 
 ![Startseite der Krimifälle](docs/startseite.png)
 
+**Live lesen:** <https://felixp04-creator.github.io/krimifaelle/> — die Akten und Code-Seiten
+funktionieren dort vollständig; nur die QR-Bilder entstehen im lokalen Server.
+
 ---
 
 ## Starten

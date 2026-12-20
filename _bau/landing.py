@@ -474,7 +474,7 @@ JS = r"""
 
   var lan = document.getElementById('lanurl');
   if (lan && location.protocol.indexOf('http') === 0){
-    lan.textContent = 'http://' + location.host + '/';
+    lan.textContent = location.origin + location.pathname;
   }
 
   var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
